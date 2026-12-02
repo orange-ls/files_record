@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="material_manage_tree_view" model="ir.ui.view">
+        <field name="name">69对应302物料管理</field>
+        <field name="model">material.manage</field>
+        <field name="arch" type="xml">
+            <tree class="tree_header_freeze" create="false" js_class="default_data_button_view" export_xlsx="0"
+                  editable="top">
+                <field name="material_code_69"/>
+                <field name="material_code_302"/>
+                <field name="material_desc"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="material_manage_search_view" model="ir.ui.view">
+        <field name="name">69对应302物料管理搜索</field>
+        <field name="model">material.manage</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="material_code_69"/>
+                <field name="material_code_302"/>
+                <field name="material_desc"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="material_manage_action">
+        <field name="name">69对应302物料管理</field>
+        <field name="res_model">material.manage</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="material_manage_tree_view"/>
+    </record>
+</odoo>

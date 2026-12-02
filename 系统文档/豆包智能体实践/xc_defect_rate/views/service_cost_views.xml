@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="service_cost_tree_view" model="ir.ui.view">
+        <field name="name">服务器备件服务成本基础数据</field>
+        <field name="model">service.cost</field>
+        <field name="arch" type="xml">
+            <tree class="tree_header_freeze" create="false" js_class="default_data_button_view" export_xlsx="0"
+                  editable="top">
+                <field name="type"/>
+                <field name="material_name"/>
+                <field name="avg_num"/>
+                <field name="material_code_69"/>
+                <field name="material_code_96"/>
+                <field name="material_code"/>
+                <field name="material_desc"/>
+                <field name="use_num"/>
+                <field name="proportion"/>
+                <field name="price"/>
+                <field name="material_price"/>
+                <field name="sum_price"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="service_cost_search_view" model="ir.ui.view">
+        <field name="name">服务器备件服务成本基础数据</field>
+        <field name="model">service.cost</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="type"/>
+                <field name="material_name"/>
+                <field name="avg_num"/>
+                <field name="material_code_69"/>
+                <field name="material_code_96"/>
+                <field name="material_code"/>
+                <field name="material_desc"/>
+                <field name="use_num"/>
+                <field name="proportion"/>
+                <field name="price"/>
+                <field name="material_price"/>
+                <field name="sum_price"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="service_cost_action">
+        <field name="name">服务器备件服务成本基础数据</field>
+        <field name="res_model">service.cost</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="service_cost_tree_view"/>
+    </record>
+</odoo>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_get_bi_view_material_sales_data" model="ir.cron">
+        <field name="name">同步BI销量数据</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_network_bad_report"/>
+        <field name="code">model.get_bi_view_material_sales_data()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 23:50:00')" />
+    </record>
+    <record id="ir_cron_service_cost" model="ir.cron">
+        <field name="name">服务器备件服务成本基础数据</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_service_cost"/>
+        <field name="code">model.get_data()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 23:50:00')" />
+    </record>
+
+    <record id="ir_cron_material_sales_volume" model="ir.cron">
+        <field name="name">计算产品存量</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_material_sales_volume"/>
+        <field name="code">model.get_data_by_sn()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 23:55:00')"/>
+    </record>
+
+    <record id="ir_cron_supply_defect_rate" model="ir.cron">
+        <field name="name">维修品质不良率报表数据刷新</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_supply_defect_rate"/>
+        <field name="code">model.refresh_data()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 15:45:00')"/>
+    </record>
+
+    <record id="ir_cron_supply_defect_rate_send_email" model="ir.cron">
+        <field name="name">项目维度不良率邮件发送</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_supply_defect_rate"/>
+        <field name="code">model.action_send_defect_rate_email()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 16:00:00')"/>
+    </record>
+
+    <record id="ir_cron_warranty_defect_rate_refresh" model="ir.cron">
+        <field name="name">逐年在保不良率数据刷新</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="numbercall">-1</field>
+        <field name="active" eval="False"/>
+        <field name="doall" eval="False"/>
+        <field name="model_id" ref="model_warranty_defect_rate"/>
+        <field name="code">model.refresh_data()</field>
+        <field name="state">code</field>
+        <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 16:30:00')"/>
+    </record>
+
+</odoo>

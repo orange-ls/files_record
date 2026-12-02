@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+
+    <record id="defect_rate_category" model="ir.module.category">
+        <field name="name">不良率报表</field>
+        <field name="description">不良率报表</field>
+    </record>
+
+    <record id="defect_rate_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">不良率报表菜单权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">不良率报表菜单权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="rate_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">备件不良率菜单权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">备件不良率菜单权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="factory_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">供应商不良率菜单权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">供应商不良率菜单权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+
+    <record id="material_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">维修品质不良率报表权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">维修品质不良率报表权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="gz_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">故障返还率权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">故障返还率权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+    <record id="default_menu_group" model="res.groups">
+        <field name="category_id" ref="defect_rate_category"/>
+        <field name="name">基础数据源权限</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+        <field name="comment">基础数据源权限</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+
+</odoo>

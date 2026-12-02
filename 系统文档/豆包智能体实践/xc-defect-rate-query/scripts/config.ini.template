@@ -1,0 +1,24 @@
+# 不良率查询 skill 配置模板
+# 使用方法：复制为同目录下的 config.ini 并填写。config.ini 含账号密码，不要提交到仓库、不要随 skill 目录外发。
+# 也可以不落盘，改用环境变量：DR_BASE_URL / DR_LOGIN / DR_PASSWORD / DR_DB（优先级高于本文件）
+
+[api]
+# 不良率系统对外地址（协议 + 主机 + 端口，不含接口路径），以网络/运维提供的公网入口为准
+base_url =
+# 登录账号，对应接口文档认证接口的入参 l（用户名）/ p（密码）/ d（数据库）
+l =
+p =
+d =
+
+# 以下一般无需修改
+# 认证接口与业务接口路径（与接口文档一致）
+auth_path = /quotationApi/sn/authenticate
+query_path = /quotationApi/defect_rate
+# 会话 Cookie 名称
+cookie_name = session_id
+# 单次请求超时（秒）
+timeout = 60
+# 是否校验 HTTPS 证书；自签名证书环境才改为 false
+verify_ssl = true
+# 是否在系统临时目录缓存 session_id（30 分钟有效，减少重复登录）
+cache_session = true

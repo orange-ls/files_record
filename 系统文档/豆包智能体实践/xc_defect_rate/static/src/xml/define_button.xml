@@ -1,0 +1,393 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<template id="template_01" xml:space="preserve">
+    <t t-extend="ListView.buttons">
+        <t t-jquery="div.o_list_buttons" t-operation="append">
+            <t t-if="widget.modelName == 'base.defect.rate' || widget.modelName == 'hw.defect.repair.rate'">
+                    <!--<button class="btn btn-white base_repair_details base_defect_rate_import" type="button" style="margin-left: 5px">
+                        <i class="fa fa-cloud-download"></i> 导入</button>
+                     <input type='file' class='base_repair_details' id='base_defect_rate_upload' name='file' style='display:none'></input>-->
+                <button class="btn btn-white base_defect_rate_export" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+                <t t-if="widget.initialState.context.type == 1 and widget.modelName != 'hw.defect.repair.rate'">
+                        <lable style="margin: 0 10px">维度切换:</lable>
+                    <select class="layui-input service_defect_rate_select" type="text" readonly="readonly"
+                            style="height:30px;width: 100px">
+                            <option value="1">物料号维度</option>
+                        <option value="2">产品类别维度</option>
+                        </select>
+                    <!--                        <label class="switch" style="margin-bottom: -6px;">-->
+                    <!--                            <input checked="" type="checkbox" name="service_defect_rate_checked"-->
+                    <!--                                   class="service_defect_rate_checked"/>-->
+                    <!--                            <div class="slider">-->
+                    <!--                                <svg class="checkmark" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                    <!--                                     viewBox="0 0 24 24" y="0" x="0" height="10" width="10"-->
+                    <!--                                     version="1.1"-->
+                    <!--                                     xmlns="http://www.w3.org/2000/svg">-->
+                    <!--                                    <g>-->
+                    <!--                                        <path class="" fill="currentColor"-->
+                    <!--                                              d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"></path>-->
+                    <!--                                    </g>-->
+                    <!--                                </svg>-->
+                    <!--                                <div class="circle"></div>-->
+                    <!--                                <svg class="cross" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                    <!--                                     viewBox="0 0 365.696 365.696" y="0" x="0" height="6" width="6"-->
+                    <!--                                     version="1.1"-->
+                    <!--                                     xmlns="http://www.w3.org/2000/svg">-->
+                    <!--                                    <g>-->
+                    <!--                                        <path fill="currentColor"-->
+                    <!--                                              d="M243.188 182.86 356.32 69.726c12.5-12.5 12.5-32.766 0-45.247L341.238 9.398c-12.504-12.503-32.77-12.503-45.25 0L182.86 122.528 69.727 9.374c-12.5-12.5-32.766-12.5-45.247 0L9.375 24.457c-12.5 12.504-12.5 32.77 0 45.25l113.152 113.152L9.398 295.99c-12.503 12.503-12.503 32.769 0 45.25L24.48 356.32c12.5 12.5 32.766 12.5 45.247 0l113.132-113.132L295.99 356.32c12.503 12.5 32.769 12.5 45.25 0l15.081-15.082c12.5-12.504 12.5-32.77 0-45.25zm0 0"></path>-->
+                    <!--                                    </g>-->
+                    <!--                                </svg>-->
+                    <!--                            </div>-->
+                    <!--                        </label>-->
+                    </t>
+                <div style="position: absolute; right: 6px; top: -33px;">
+                    <div style="margin-bottom: 5px" class="search_block">
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto;text-align:right; display: block; ">销量开始日期:</span>
+                            <input type="date" class="start_time" style="margin-left: 10px"/>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto; text-align:right; display: block">销量截止日期:</span>
+                            <input type="date" class="end_time" style="margin-left: 10px"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'material.sales.volume'">
+                <select class="btn btn-white base_repair_details base_defect_rate_import_select"
+                        style="margin-left: 5px; width: 165px; height: 30px;">
+                    <option value="0">请选择导入项</option>
+                    <option value="3">服务器产品销量导入</option>
+                    <option value="1">网络产品销量导入</option>
+                    <option value="2">PC产品销量导入</option>
+                    <option value="4">笔记本产品销量导入</option>
+                </select>
+                <input type='file' class='base_repair_details' id='base_defect_rate_upload_file' name='file'
+                       style='display:none'></input>
+                <button class="btn btn-white material_sales_btn" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+                <lable style="margin: 0 10px">维度切换:</lable>
+                <select class="layui-input material_sales_volume_select" type="text" readonly="readonly"
+                        style="height:30px;width: 100px; display: inline;">
+                    <option value="1">项目维度</option>
+                    <option value="2">物料维度</option>
+                </select>
+                <!--                <label class="switch" style="margin-bottom: -6px;">-->
+                <!--                    <input checked="" type="checkbox" name="material_sales_volume_checked"-->
+                <!--                           class="material_sales_volume_checked"/>-->
+                <!--                    <div class="slider">-->
+                <!--                        <svg class="checkmark" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                <!--                             viewBox="0 0 24 24" y="0" x="0" height="10" width="10"-->
+                <!--                             version="1.1"-->
+                <!--                             xmlns="http://www.w3.org/2000/svg">-->
+                <!--                            <g>-->
+                <!--                                <path class="" fill="currentColor"-->
+                <!--                                      d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"></path>-->
+                <!--                            </g>-->
+                <!--                        </svg>-->
+                <!--                        <div class="circle">-->
+                <!--                        </div>-->
+                <!--                        <svg class="cross" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                <!--                             viewBox="0 0 365.696 365.696" y="0" x="0" height="6" width="6"-->
+                <!--                             version="1.1"-->
+                <!--                             xmlns="http://www.w3.org/2000/svg">-->
+                <!--                            <g>-->
+                <!--                                <path fill="currentColor"-->
+                <!--                                      d="M243.188 182.86 356.32 69.726c12.5-12.5 12.5-32.766 0-45.247L341.238 9.398c-12.504-12.503-32.77-12.503-45.25 0L182.86 122.528 69.727 9.374c-12.5-12.5-32.766-12.5-45.247 0L9.375 24.457c-12.5 12.504-12.5 32.77 0 45.25l113.152 113.152L9.398 295.99c-12.503 12.503-12.503 32.769 0 45.25L24.48 356.32c12.5 12.5 32.766 12.5 45.247 0l113.132-113.132L295.99 356.32c12.503 12.5 32.769 12.5 45.25 0l15.081-15.082c12.5-12.504 12.5-32.77 0-45.25zm0 0"></path>-->
+                <!--                            </g>-->
+                <!--                        </svg>-->
+                <!--                    </div>-->
+                <!--                </label>-->
+                <lable style="margin-left: 15px;">销量汇总：</lable>
+                <lable class="sales_total_num"></lable>
+            </t>
+
+            <t t-if="widget.modelName == 'base.repair.details'">
+                <button class="btn btn-danger base_repair_details repair_details_delete" type="button"
+                        style="margin-left: 5px"><i class="fa fa-trash"></i>
+                    删除</button>
+                <button class="btn btn-white base_repair_details repair_details_import" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' class='base_repair_details' id='repair_details_upload' name='file'
+                       style='display:none'></input>
+                <button class="btn btn-white repair_details_export" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+                <a href="/xc_defect_rate/static/src/download/报修明细导入模板.xlsx" style='margin-left:5px;'
+                   class="btn btn-white base_repair_details base_repair_details_template"><i class="fa fa-file-o"></i>
+                    模板</a>
+            </t>
+
+            <t t-if="widget.modelName == 'supplier.defect.rate'">
+                <button class="btn btn-danger supplier_defect_rate supplier_defect_rate_delete" type="button"
+                        style="margin-left: 5px"><i class="fa fa-trash"></i>
+                    删除</button>
+                <button class="btn btn-white supplier_defect_rate supplier_defect_rate_import" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' class='supplier_defect_rate' id='supplier_defect_rate_upload' name='file'
+                       style='display:none'></input>
+                <button class="btn btn-white supplier_defect_rate_export" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+                <a href="/xc_defect_rate/static/src/download/供应商平均不良率导入模板.xlsx" style='margin-left:5px;'
+                   class="btn btn-white supplier_defect_rate supplier_defect_rate_template"><i class="fa fa-file-o"></i>
+                    模板</a>
+            </t>
+
+            <t t-if="widget.modelName == 'default.data' || widget.modelName == 'default.type.data'">
+                <button class="btn btn-white default_data_btn" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>导入</button>
+                <input type='file' id='default_data_import' name='file' style='display:none'></input>
+            </t>
+
+            <t t-if="widget.modelName == 'default.type.data' || widget.modelName == 'default.data'">
+                <button class="btn btn-white default_type_data_export" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+            </t>
+
+            <t t-if="widget.modelName == 'network.bad.report'">
+                <div style="display: flex; align-items: center;">
+                    <!--<button class="btn btn-white network_bad_report_import" type="button" style="margin-left: 5px">
+                        <i class="fa fa-cloud-download"></i> 导入</button>
+                    <input type='file' class='base_repair_details' id='network_bad_report_upload' name='file' style='display:none'></input>-->
+                    <button class="btn btn-white network_bad_report_export" type="button"
+                            style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                        导出</button>
+
+                    <div style="position: absolute; right: 6px; top: -33px;">
+                        <div style="margin-bottom: 5px" class="search_block">
+                            <div style="display: flex; justify-content: flex-end; width:215px">
+                                <span style="width: auto;text-align:right; display: block; ">销量开始日期:</span>
+                                <input type="date" class="start_time" style="margin-left: 10px"/>
+                            </div>
+                            <div style="display: flex; justify-content: flex-end; width:215px">
+                                <span style="width: auto; text-align:right; display: block">销量截止日期:</span>
+                                <input type="date" class="end_time" style="margin-left: 10px"/>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'network.product.repair.details'">
+                <button class="btn btn-danger repair_detail_delete" type="button"
+                        style="margin-left: 5px"><i class="fa fa-trash"></i>
+                    删除</button>
+                <button class="btn btn-white import_excel_data" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' id='upload_excel_data' name='file' style='display:none'></input>
+                <button class="btn btn-white export_excel_data" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                    导出</button>
+                <a href="/xc_defect_rate/static/src/download/网络产品报修明细导入模板.xlsx" style='margin-left:5px;'
+                   class="btn btn-white network_template_button"><i class="fa fa-file-o"></i>
+                    模板</a>
+
+            </t>
+
+            <t t-if="widget.modelName == 'default.rate.data'">
+                <button class="btn btn-white import_default_rate_data" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' id='upload_default_rate_data' name='file' style='display:none'></input>
+            </t>
+
+            <t t-if="widget.modelName == 'supply.defect.rate'">
+                <div style="display: flex; align-items: center;">
+                    <button class="btn btn-white supply_defect_rate_export" type="button" style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>导出</button>
+                    <button class="btn btn-white supply_defect_rate_export_report" type="button" style="margin-left: 5px">导出报修数据</button>
+                    <button class="btn btn-white supply_defect_rate_refresh" type="button" style="margin-left: 5px"><i class="fa fa-refresh"></i>刷新</button>
+                    <!--                <div style="display: flex; align-items: center">-->
+                    <lable style="margin: 0 10px">维度切换:</lable>
+                    <select class="layui-input supply_defect_select" type="text" readonly="readonly" style="height:30px;width: 100px">
+                        <option value="1">项目维度</option>
+                        <option value="0">物料维度</option>
+                    </select>
+                </div>
+                <!--                <label class="switch" style="margin-bottom: -6px;">-->
+                <!--                    <input checked="" type="checkbox" name="supply_defect_checked" class="supply_defect_checked"/>-->
+                <!--                    <div class="slider">-->
+                <!--                        <svg class="checkmark" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                <!--                             viewBox="0 0 24 24" y="0" x="0" height="10" width="10"-->
+                <!--                             version="1.1"-->
+                <!--                             xmlns="http://www.w3.org/2000/svg">-->
+                <!--                            <g>-->
+                <!--                                <path class="" fill="currentColor"-->
+                <!--                                      d="M9.707 19.121a.997.997 0 0 1-1.414 0l-5.646-5.647a1.5 1.5 0 0 1 0-2.121l.707-.707a1.5 1.5 0 0 1 2.121 0L9 14.171l9.525-9.525a1.5 1.5 0 0 1 2.121 0l.707.707a1.5 1.5 0 0 1 0 2.121z"></path>-->
+                <!--                            </g>-->
+                <!--                        </svg>-->
+                <!--                        <div class="circle">-->
+                <!--                        </div>-->
+                <!--                            <svg class="cross" xml:space="preserve" style="enable-background:new 0 0 512 512"-->
+                <!--                                 viewBox="0 0 365.696 365.696" y="0" x="0" height="6" width="6"-->
+                <!--                                 version="1.1"-->
+                <!--                                 xmlns="http://www.w3.org/2000/svg">-->
+                <!--                            <g>-->
+                <!--                                <path fill="currentColor"-->
+                <!--                                      d="M243.188 182.86 356.32 69.726c12.5-12.5 12.5-32.766 0-45.247L341.238 9.398c-12.504-12.503-32.77-12.503-45.25 0L182.86 122.528 69.727 9.374c-12.5-12.5-32.766-12.5-45.247 0L9.375 24.457c-12.5 12.504-12.5 32.77 0 45.25l113.152 113.152L9.398 295.99c-12.503 12.503-12.503 32.769 0 45.25L24.48 356.32c12.5 12.5 32.766 12.5 45.247 0l113.132-113.132L295.99 356.32c12.503 12.5 32.769 12.5 45.25 0l15.081-15.082c12.5-12.504 12.5-32.77 0-45.25zm0 0"></path>-->
+                <!--                            </g>-->
+                <!--                        </svg>-->
+                <!--                    </div>-->
+                <!--                </label>-->
+                <!--                </div>-->
+            </t>
+
+            <t t-if="widget.modelName == 'warranty.defect.rate'">
+                <div style="display: flex; align-items: center;">
+                    <button class="btn btn-white warranty_defect_rate_export" type="button" style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>导出</button>
+                    <button class="btn btn-white warranty_defect_rate_refresh" type="button" style="margin-left: 5px"><i class="fa fa-refresh"></i>刷新</button>
+                    <lable style="margin: 0 10px">年份模式:</lable>
+                    <select class="layui-input warranty_year_mode_select" type="text" readonly="readonly" style="height:30px;width: 100px">
+                        <option value="natural" selected="selected">自然年</option>
+                        <option value="nth_year">汇总第几年</option>
+                    </select>
+                    <lable style="margin: 0 10px">维度:</lable>
+                    <select class="layui-input warranty_category_mode_select" type="text" readonly="readonly" style="height:30px;width: 120px">
+                        <option value="material" selected="selected">物料号</option>
+                        <option value="bundling">捆绑料号</option>
+                        <option value="big_type">备件大类</option>
+                        <option value="big_type_1">备件大类Ⅰ级</option>
+                        <option value="pro_2">产品Ⅱ级分类</option>
+                        <option value="pro_3">产品Ⅲ级分类</option>
+                    </select>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'memory.defect.rate'">
+                <div style="display: flex; align-items: center;">
+                    <button class="btn btn-white memory_defect_rate_export" type="button" style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>导出</button>
+                    <button class="btn btn-white memory_defect_rate_refresh" type="button" style="margin-left: 5px"><i class="fa fa-refresh"></i>刷新</button>
+                    <lable style="margin: 0 10px">年份:</lable>
+                    <!-- 年份选项从2026（含）枚举至当前系统年份（含），由JS动态填充，默认当前年 -->
+                    <select class="layui-input memory_year_select" type="text" readonly="readonly" style="height:30px;width: 100px">
+                    </select>
+                    <lable style="margin: 0 10px">内存类型:</lable>
+                    <select class="layui-input memory_type_select" type="text" readonly="readonly" style="height:30px;width: 100px">
+                        <option value="DDR4内存" selected="selected">DDR4内存</option>
+                        <option value="DDR5内存">DDR5内存</option>
+                    </select>
+                    <lable style="margin: 0 10px">维度:</lable>
+                    <select class="layui-input memory_category_mode_select" type="text" readonly="readonly" style="height:30px;width: 120px">
+                        <option value="material" selected="selected">物料号</option>
+                        <option value="bundling">捆绑料号</option>
+                        <option value="sales_month">销售月份</option>
+                    </select>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'rolling.defect.rate'">
+                <div style="display: flex; align-items: center;">
+                    <button class="btn btn-white rolling_defect_rate_export" type="button" style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>导出</button>
+                    <button class="btn btn-white rolling_defect_rate_refresh" type="button" style="margin-left: 5px"><i class="fa fa-refresh"></i>刷新</button>
+                    <lable style="margin: 0 10px">年份:</lable>
+                    <!-- 年份范围选项随当前年变化，由JS动态填充 -->
+                    <select class="layui-input rolling_year_range_select" type="text" readonly="readonly" style="height:30px;width: 110px">
+                    </select>
+                    <lable style="margin: 0 10px">维度:</lable>
+                    <select class="layui-input rolling_category_mode_select" type="text" readonly="readonly" style="height:30px;width: 120px">
+                        <option value="material" selected="selected">物料号</option>
+                        <option value="bundling">捆绑料号</option>
+                        <option value="big_type">备件大类</option>
+                        <option value="big_type_1">备件大类Ⅰ级</option>
+                        <option value="pro_2">产品Ⅱ级分类</option>
+                        <option value="pro_3">产品Ⅲ级分类</option>
+                    </select>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'service.cost'">
+                <div style="display: flex">
+                    <button class="btn btn-white service_cost_export_btn" type="button"
+                            style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>
+                        导出</button>
+                    <button class="btn btn-white service_cost_refresh_btn" type="button"
+                            style="margin-left: 5px">刷新</button>
+                    <select class="service_cost_type_flag_select"
+                            style="width: 110px; height: 30px; margin-left: 10px;">
+                        <option value="">请选择</option>
+                        <option value="2U">2U</option>
+                        <option value="4U">4U</option>
+                        <option value="A722">A722</option>
+                        <option value="A924">A924</option>
+                        <option value="A222">A222</option>
+                    </select>
+                </div>
+                <div style="position: absolute; right: 6px; top: -33px;">
+                    <div style="margin-bottom: 5px" class="search_block">
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto;text-align:right; display: block; ">鲲泰开始时间:</span>
+                            <input type="date" class="kuntai_start_time" style="margin-left: 10px"/>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto; text-align:right; display: block">鲲泰结束时间:</span>
+                            <input type="date" class="kuntai_end_time" style="margin-left: 10px"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'average.transfer.price'">
+                <button class="btn btn-white import_average_transfer_price_btn" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' id='upload_average_transfer_price_data' name='file' style='display:none'></input>
+            </t>
+
+            <t t-if="widget.modelName == 'material.manage'">
+                <button class="btn btn-white import_material_manage_btn" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-download"></i>
+                    导入</button>
+                <input type='file' id='upload_import_material_manage_data' name='file' style='display:none'></input>
+            </t>
+
+            <t t-if="widget.modelName == 'complete.defect.rate'">
+                <button class="btn btn-white export_complete_defect_data" type="button"
+                        style="margin-left: 5px"><i class="fa fa-cloud-upload"></i>导出</button>
+                <div style="position: absolute; right: 6px; top: -33px;">
+                    <div style="margin-bottom: 5px" class="search_block">
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto;text-align:right; display: block; ">计算截止时间:</span>
+                            <input type="date" class="complete_defect_rate_start_time" style="margin-left: 10px"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <t t-if="widget.modelName == 'rma.defect.rate'">
+                <div style="position: absolute; right: 6px; top: -33px;">
+                    <div style="margin-bottom: 5px" class="search_block">
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto;text-align:right; display: block; ">开始日期:</span>
+                            <input type="date" class="start_time" style="margin-left: 10px"/>
+                        </div>
+                        <div style="display: flex; justify-content: flex-end; width:215px">
+                            <span style="width: auto; text-align:right; display: block">结束日期:</span>
+                            <input type="date" class="end_time" style="margin-left: 10px"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+            <t t-if="widget.modelName == 'hw.defect.repair.rate'">
+                <select class="rate_time_select"
+                            style="width: 110px; height: 34px; margin:0 4px; display: inline-block;">
+                    <option value="">请选择</option>
+                    <option value="1">1-6个月</option>
+                    <option value="2">7-18个月</option>
+                    <option value="3">19个月以上</option>
+                    <option value="4">1年</option>
+                    <option value="5">2年</option>
+                    <option value="6">3年</option>
+                </select>
+            </t>
+        </t>
+    </t>
+
+</template>

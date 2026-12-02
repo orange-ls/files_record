@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rolling_defect_rate_tree_view" model="ir.ui.view">
+        <field name="name">滚动12月不良率</field>
+        <field name="model">rolling.defect.rate</field>
+        <field name="arch" type="xml">
+            <tree js_class="rolling_defect_rate" class="rolling_defect_rate tree_header_freeze" export_xlsx="0" create="false" delete="false" edit="false">
+                <field name="year_range" invisible="1"/>
+                <field name="category_mode" invisible="1"/>
+                <field name="category" width="140px"/>
+                <field name="month_01" width="110px"/>
+                <field name="month_02" width="110px"/>
+                <field name="month_03" width="110px"/>
+                <field name="month_04" width="110px"/>
+                <field name="month_05" width="110px"/>
+                <field name="month_06" width="110px"/>
+                <field name="month_07" width="110px"/>
+                <field name="month_08" width="110px"/>
+                <field name="month_09" width="110px"/>
+                <field name="month_10" width="110px"/>
+                <field name="month_11" width="110px"/>
+                <field name="month_12" width="110px"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="rolling_defect_rate_search_view" model="ir.ui.view">
+        <field name="name">滚动12月不良率搜索</field>
+        <field name="model">rolling.defect.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="category" string="维度"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="rolling_defect_rate_action">
+        <field name="name">滚动12月不良率</field>
+        <field name="res_model">rolling.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="rolling_defect_rate_tree_view"/>
+    </record>
+</odoo>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="memory_defect_rate_tree_view" model="ir.ui.view">
+        <field name="name">今年内存不良率</field>
+        <field name="model">memory.defect.rate</field>
+        <field name="arch" type="xml">
+            <tree js_class="memory_defect_rate" class="memory_defect_rate tree_header_freeze" export_xlsx="0" create="false" delete="false" edit="false">
+                <field name="memory_type" invisible="1"/>
+                <field name="category_mode" invisible="1"/>
+                <field name="category" width="120px"/>
+                <field name="sales_month" width="100px"/>
+                <field name="sales_num" width="90px"/>
+                <field name="repair_num" width="100px"/>
+                <field name="actual_fault_num" width="120px"/>
+                <field name="defect_rate" width="110px"/>
+                <field name="actual_fault_rate" width="130px"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="memory_defect_rate_search_view" model="ir.ui.view">
+        <field name="name">今年内存不良率搜索</field>
+        <field name="model">memory.defect.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="category" string="维度"/>
+                <field name="sales_month" string="销售月份"/>
+                <field name="sales_num" string="销量"/>
+                <field name="repair_num" string="报修数量"/>
+                <field name="actual_fault_num" string="实际故障数量"/>
+                <field name="defect_rate" string="月报修率"/>
+                <field name="actual_fault_rate" string="月实际故障率"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="memory_defect_rate_action">
+        <field name="name">今年内存不良率</field>
+        <field name="res_model">memory.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="memory_defect_rate_tree_view"/>
+    </record>
+</odoo>

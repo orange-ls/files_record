@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="base_defect_rate_tree_view" model="ir.ui.view">
+        <field name="name">不良率报表</field>
+        <field name="model">base.defect.rate</field>
+        <field name="arch" type="xml">
+            <tree js_class="network_bad_report_list_view" class="network_bad_report" export_xlsx="0">
+                <field name="prod_type"/>
+                <field name="material_code"/>
+                <field name="original_factory"/>
+                <field name="supplier_theory_rate"/>
+                <field name="bad_rate_compared" widget="render_bad_rate_compared_widget"/>
+                <field name="sale_amount"/>
+                <field name="one_year_pjgd" width="80px"/>
+                <field name="one_year_pjwghjs" width="80px"/>
+                <field name="one_year_repair_num" width="90px"/>
+                <field name="gzjwfxjs" width="80px"/>
+                <field name="one_year_repair_rate" width="80px"/>
+                <field name="two_year_pjgd" width="80px"/>
+                <field name="two_year_pjwghjs" width="80px"/>
+                <field name="two_year_repair_num" width="90px"/>
+                <field name="two_gzjwfxjs" width="80px"/>
+                <field name="two_year_repair_rate" width="80px"/>
+                <field name="three_year_pjgd" width="80px"/>
+                <field name="three_year_pjwghjs" width="80px"/>
+                <field name="three_year_repair_num" width="90px"/>
+                <field name="three_gzjwfxjs" width="80px"/>
+                <field name="three_year_repair_rate" width="80px"/>
+                <field name="four_year_pjgd" width="80px"/>
+                <field name="four_year_pjwghjs" width="80px"/>
+                <field name="four_year_repair_num" width="90px"/>
+                <field name="four_gzjwfxjs" width="80px"/>
+                <field name="four_year_repair_rate" width="80px"/>
+                <field name="five_year_pjgd" width="80px"/>
+                <field name="five_year_pjwghjs" width="80px"/>
+                <field name="five_year_repair_num" width="90px"/>
+                <field name="five_gzjwfxjs" width="80px"/>
+                <field name="five_year_repair_rate" width="80px"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="base_defect_rate_search_view" model="ir.ui.view">
+        <field name="name">不良率报表搜索</field>
+        <field name="model">base.defect.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="prod_type" string="产品类别"/>
+                <field name="material_code" string="物料号"/>
+                <field name="original_factory" string="供应商信息"/>
+                <field name="bad_rate_compared" string="不良对比"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="pc_defect_rate_action">
+        <field name="name">PC产品不良率报表</field>
+        <field name="res_model">base.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{"type": 0}</field>
+        <field name="view_id" ref="base_defect_rate_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="service_defect_rate_action">
+        <field name="name">服务器产品不良率报表</field>
+        <field name="res_model">base.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{"type": 1}</field>
+        <field name="view_id" ref="base_defect_rate_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="notebook_defect_rate_action">
+        <field name="name">笔记本产品不良率报表</field>
+        <field name="res_model">base.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="context">{"type": 2}</field>
+        <field name="view_id" ref="base_defect_rate_tree_view"/>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_data_tree_view" model="ir.ui.view">
+        <field name="name">304/306/309拆解</field>
+        <field name="model">default.data</field>
+        <field name="arch" type="xml">
+            <tree class="tree_header_freeze" create="false" js_class="default_data_button_view" export_xlsx="0"
+                  editable="top">
+                <field name="sap_no"/>
+                <field name="material_code"/>
+                <field name="material_desc"/>
+                <field name="number"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="default_data_search_view" model="ir.ui.view">
+        <field name="name">304/306/309拆解搜索</field>
+        <field name="model">default.data</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sap_no"/>
+                <field name="material_code"/>
+                <field name="material_desc"/>
+                <field name="number"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="default_data_action">
+        <field name="name">304/306/309拆解</field>
+        <field name="res_model">default.data</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="default_data_tree_view"/>
+    </record>
+</odoo>

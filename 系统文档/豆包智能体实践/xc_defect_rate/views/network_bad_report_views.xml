@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="network_bad_report_tree_view" model="ir.ui.view">
+        <field name="name">网络产品不良率报表</field>
+        <field name="model">network.bad.report</field>
+        <field name="arch" type="xml">
+            <tree js_class="network_bad_report_list_view" class="network_bad_report" export_xlsx="0">
+                <field name="product_type" width="90px"/>
+                <field name="detail_product_type" width="90px"/>
+                <field name="detail_equipment_mode" width="90px"/>
+                <field name="material_code" width="90px"/>
+                <field name="version" width="70px"/>
+                <field name="supplier_info" width="90px"/>
+                <field name="supplier_theory_rate" width="120px"/>
+                <field name="bad_rate_compared" width="90px"/>
+                <field name="total_sale_amount" width="90px"/>
+                <field name="return_repair_count_in_one_year" width="120px" />
+                <field name="bad_product_in_one_year" width="90px"/>
+                <field name="return_repair_count_in_two_year" width="120px" />
+                <field name="bad_product_in_two_year" width="90px"/>
+                <field name="return_repair_count_in_three_year" width="120px" />
+                <field name="bad_product_in_three_year" width="90px"/>
+                <field name="return_repair_count_in_four_year" width="120px" />
+                <field name="bad_product_in_four_year" width="90px"/>
+                <field name="return_repair_count_in_five_year" width="120px" />
+                <field name="bad_product_in_five_year" width="90px"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="network_bad_report_search_view" model="ir.ui.view">
+        <field name="name">网络产品不良率报表搜索</field>
+        <field name="model">network.bad.report</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="product_type" string="产品线"/>
+                <field name="detail_product_type" string="产品类别"/>
+                <field name="detail_equipment_mode" string="设备型号"/>
+                <field name="material_code" string="物料号"/>
+                <field name="version" string="版本号"/>
+                <field name="supplier_info" string="供应商信息"/>
+                <field name="bad_rate_compared" string="不良对比"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="network_bad_report_action">
+        <field name="name">网络产品不良率报表</field>
+        <field name="res_model">network.bad.report</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="network_bad_report_tree_view"/>
+    </record>
+</odoo>

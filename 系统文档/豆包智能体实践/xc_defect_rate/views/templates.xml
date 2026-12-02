@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="spare_parts_temp" inherit_id="web.assets_backend" name="order_temp">
+        <xpath expr="script[last()]" position="after">
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/define_button.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/network_bad_report.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/network_product_details.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/sale_report_button.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/supply_defect_rate.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/warranty_defect_rate.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/rolling_defect_rate.js"/>
+            <script type="text/javascript" src="/xc_defect_rate/static/src/js/default_data_button.js"/>
+        </xpath>
+    </template>
+</odoo>

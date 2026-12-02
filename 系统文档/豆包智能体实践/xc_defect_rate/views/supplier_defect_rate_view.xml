@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="supplier_defect_rate_tree_view" model="ir.ui.view">
+        <field name="name">供应商平均不良率</field>
+        <field name="model">supplier.defect.rate</field>
+        <field name="arch" type="xml">
+            <tree class="network_bad_report" js_class="base_defect_rate" editable="top" import="false">
+                <field name="material_code" required="1"/>
+                <field name="material_name" />
+                <field name="material_desc" />
+                <field name="supplier_defect_rate" width="200px" widget="filedPercentWidget" required="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="supplier_defect_rate_search_view" model="ir.ui.view">
+        <field name="name">供应商平均不良率搜索</field>
+        <field name="model">supplier.defect.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="material_code" />
+                <field name="material_name" />
+                <field name="material_desc" />
+                <field name="supplier_defect_rate" />
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="pc_supplier_defect_rate_action">
+        <field name="name">PC供应商平均不良率</field>
+        <field name="res_model">supplier.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('type', '=', 0)]</field>
+        <field name="context">{"type": 0}</field>
+        <field name="view_id" ref="supplier_defect_rate_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="service_supplier_defect_rate_action">
+        <field name="name">服务器供应商平均不良率</field>
+        <field name="res_model">supplier.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('type', '=', 1)]</field>
+        <field name="context">{"type": 1}</field>
+        <field name="view_id" ref="supplier_defect_rate_tree_view"/>
+    </record>
+
+    <record model="ir.actions.act_window" id="notebook_supplier_defect_rate_action">
+        <field name="name">笔记本供应商平均不良率</field>
+        <field name="res_model">supplier.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="domain">[('type', '=', 2)]</field>
+        <field name="context">{"type": 2}</field>
+        <field name="view_id" ref="supplier_defect_rate_tree_view"/>
+    </record>
+</odoo>

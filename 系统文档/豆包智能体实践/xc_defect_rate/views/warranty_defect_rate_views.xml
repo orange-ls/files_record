@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="warranty_defect_rate_tree_view" model="ir.ui.view">
+        <field name="name">逐年在保不良率</field>
+        <field name="model">warranty.defect.rate</field>
+        <field name="arch" type="xml">
+            <tree js_class="warranty_defect_rate" class="warranty_defect_rate tree_header_freeze" export_xlsx="0" create="false" delete="false" edit="false">
+                <field name="year_mode" invisible="1"/>
+                <field name="category_mode" invisible="1"/>
+                <field name="category" width="120px"/>
+                <field name="material_desc" width="200px"/>
+                <field name="sales_year" width="100px"/>
+                <field name="natural_year" width="100px"/>
+                <field name="years" width="80px"/>
+                <field name="sales_num" width="90px"/>
+                <field name="warranty_num" width="100px"/>
+                <field name="repair_num" width="100px"/>
+                <field name="actual_fault_num" width="120px"/>
+                <field name="defect_rate" width="120px"/>
+                <field name="actual_fault_rate" width="120px"/>
+                <field name="big_type" width="120px"/>
+                <field name="big_type_1" width="120px"/>
+                <field name="pro_2" width="120px"/>
+                <field name="pro_3" width="120px"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="warranty_defect_rate_search_view" model="ir.ui.view">
+        <field name="name">逐年在保不良率搜索</field>
+        <field name="model">warranty.defect.rate</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="category" string="维度"/>
+                <field name="sales_year" string="销售年份"/>
+                <field name="natural_year" string="自然年份"/>
+                <field name="years" string="第几年"/>
+                <field name="sales_num" string="销量"/>
+                <field name="warranty_num" string="在保数量"/>
+                <field name="repair_num" string="报修数量"/>
+                <field name="actual_fault_num" string="实际故障数量"/>
+                <field name="defect_rate" string="在保报修率"/>
+                <field name="actual_fault_rate" string="在保实际故障率"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="warranty_defect_rate_action">
+        <field name="name">逐年在保不良率</field>
+        <field name="res_model">warranty.defect.rate</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="warranty_defect_rate_tree_view"/>
+    </record>
+</odoo>

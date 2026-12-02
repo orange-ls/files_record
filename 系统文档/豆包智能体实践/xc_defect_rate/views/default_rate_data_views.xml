@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="default_rate_data_tree_view" model="ir.ui.view">
+        <field name="name">产品不良率数据源</field>
+        <field name="model">default.rate.data</field>
+        <field name="arch" type="xml">
+            <tree class="tree_header_freeze" create="false" js_class="default_data_button_view" export_xlsx="0"
+                  editable="top">
+                <field name="material_name"/>
+                <field name="rate"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="default_rate_data_search_view" model="ir.ui.view">
+        <field name="name">产品不良率数据源搜索</field>
+        <field name="model">default.rate.data</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="material_name"/>
+                <field name="rate"/>
+            </search>
+        </field>
+    </record>
+
+    <record model="ir.actions.act_window" id="default_rate_data_action">
+        <field name="name">产品不良率数据源</field>
+        <field name="res_model">default.rate.data</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="default_rate_data_tree_view"/>
+    </record>
+</odoo>

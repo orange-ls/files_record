@@ -47,6 +47,11 @@ pwdbj = shenma2026Q3@
 https://partner.huawei.com/eplus/#/cn/group/search-order?fuzzy=
 
 
+CRM：
+url ="https://www.fxiaoke.com/pc-login/build/login.html#crm/index"
+user = 13811537971
+pwd = Hefei2025@5
+
 -------------------------------------------------------------
 DB账号：
 http://db-portal.e-bridge.com.cn/cas/login?service=http%3a%2f%2fdboms.e-bridge.com.cn%2fPages%2fMainPage.aspx
